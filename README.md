@@ -1,7 +1,7 @@
- <H3>ENTER YOUR NAME</H3>
-<H3>ENTER YOUR REGISTER NO.</H3>
-<H3>EX. NO.8</H3>
-<H3>DATE:</H3>
+## NAME:Abishai K C
+## REGISTER NO:212223240002
+## EX. NO.8
+## DATE: 08/12/2026
 <H1 ALIGN =CENTER>Implementation of Speech Recognition</H1>
 <H3>Aim:</H3> 
  To implement the conversion of live speech to text.<BR>
@@ -20,11 +20,36 @@ Step 11: Perform speech recognition with exceptional handling:<Br>
 •	If successful, print the recognized text.<Br>
 •	Handle specific exceptions: If the recognition result is unknown or if there is an issue with the request to the Google Speech Recognition service, print corresponding error messages.<Br>
 •	A generic exception block captures any other unexpected errors.<Br>
-<H3>Program:</H3>
 
-Insert your code her
+## Program
+```
+pip install SpeechRecognition
+pip install pyaudio
 
-<H3> Output:</H3>
-Show the results here
+import speech_recognition as sr
+r = sr.Recognizer()
 
-<H3> Result:</H3>
+duration = 15
+print("Say something:")
+
+with sr.Microphone() as source :
+    audio_data = r.listen(source,timeout = duration)
+
+try:
+    text = r.recognize_google(audio_data)
+    print("You said:", text)
+except sr.UnknownValueError:
+    print("Sorry, could not understand audio")
+except sr.RequestError as e:
+    print(f'Error with the request to Google Speech Recognition service: {e}')
+except Exception as e:
+    print(f'Error: {e}')
+
+```
+## Output
+
+<img width="1261" height="82" alt="378279548-579ff590-957b-42e9-b4fe-6a6027a1f54a" src="https://github.com/user-attachments/assets/22d2ae15-a3fc-467d-86bc-2071ddb9f415" />
+
+## Result
+
+Thus, we have implemented a program that will transcribe the audio file in the file variable and print the transcribed text on the console, one line at a time.
